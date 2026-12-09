@@ -40,6 +40,10 @@ Después reinicia Claude Code. Tus demos viven en tu carpeta de trabajo, así qu
 - `skills/demo-estatico/` es el skill. Parte de las pantallas de ejemplo de la Biblioteca Polydata (repo `polydata-design-system`), que ya traen los componentes del PAIS.
 - Una carpeta `demos/_base` (compartida) tiene el CSS y JS; cada demo solo guarda su HTML. Por eso los cambios son chicos y gastan pocos tokens.
 
+## Sin internet
+
+Las demos se ven sin conexión: las tipografías, los íconos (Lucide) y las gráficas (Chart.js) viajan en `demos/_base/vendor`. Solo el mapa de rutas (`PD.mapaRutas`) necesita internet.
+
 ## Giros de los datos
 
 Cinco giros listos: farmacia, abarrotes, ferretería, autopartes y moda; cualquier otro se arma como `otro`. Los archivos están en `skills/demo-estatico/assets/datos/`.

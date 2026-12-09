@@ -76,4 +76,4 @@ Lo más simple: comprimir `demos/<nombre>` junto con `demos/_base` en un zip. Pa
 
 ## Requisitos
 
-Necesita internet al abrir la demo (tipografías, íconos y gráficas vienen de CDN). Sin internet, el diseño se ve pero faltan íconos y gráficas.
+La demo funciona **sin internet**: tipografías, íconos (Lucide) y gráficas (Chart.js) vienen en `demos/_base/vendor`. Excepción: el mapa de rutas (`PD.mapaRutas`) carga MapLibre y el mapa base de internet; sin conexión muestra un aviso en lugar del mapa. Si se agrega ese componente, avísalo.

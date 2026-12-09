@@ -14,9 +14,16 @@ skill = Path(__file__).resolve().parent.parent
 base = skill / "assets" / "base"
 comp = bib / "componentes"
 
-# 1. Base compartida
+# 1. Base compartida (vendor/ = tipografías, lucide y Chart.js locales para que la demo funcione sin internet;
+#    no vienen del repo, se conservan al regenerar)
+vendor = skill / "assets" / "_vendor_respaldo"
+shutil.rmtree(vendor, ignore_errors=True)
+if (base / "vendor").exists():
+    shutil.move(str(base / "vendor"), str(vendor))
 shutil.rmtree(base, ignore_errors=True)
 (base / "img").mkdir(parents=True)
+if vendor.exists():
+    shutil.move(str(vendor), str(base / "vendor"))
 for f in ("polydata.css", "polydata.js"):
     shutil.copy(comp / f, base / f)
 shutil.copy(comp / "_pantalla" / "pantalla.css", base / "pantalla.css")
@@ -53,6 +60,16 @@ def con_giro(nombre, h):
     return h
 
 
+def sin_internet(h):
+    """Cambia las librerías de CDN por las copias de _base/vendor (la demo se ve sin conexión)."""
+    h = re.sub(r'\s*<link rel="preconnect" href="https://fonts.googleapis.com"[^>]*>', "", h)
+    h, n1 = re.subn(r'<link href="https://fonts.googleapis.com/css2[^>]*>', '<link rel="stylesheet" href="../_base/vendor/fuentes.css" />', h)
+    h, n2 = re.subn(r'https://unpkg.com/lucide@[^"]*', "../_base/vendor/lucide.min.js", h)
+    h, n3 = re.subn(r'https://cdnjs.cloudflare.com/ajax/libs/Chart.js/[^"]*', "../_base/vendor/chart.umd.min.js", h)
+    assert (n1, n2, n3) == (1, 1, 1), "sin_internet: no encontré fuentes/lucide/Chart.js en la plantilla"
+    return h
+
+
 # 2. Plantillas (pantallas de ejemplo del PAIS)
 plantillas = skill / "assets" / "plantillas"
 shutil.rmtree(plantillas, ignore_errors=True)
@@ -67,6 +84,7 @@ for nombre in ("replenisher", "supplier"):
     h = re.sub(r'\n\s*<div class="pp-nota">.*?</div>\n', "\n", h, flags=re.S)
     h = h.replace("<title>Polydata", "<title>Demo Polydata", 1)
     h = con_giro(nombre, h)
+    h = sin_internet(h)
     (plantillas / f"{nombre}.html").write_text(h, encoding="utf-8")
 
 # 3. Ejemplos por componente (solo para leer a demanda)

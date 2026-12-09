@@ -37,12 +37,11 @@ if ($Plantilla -eq "vacia") {
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Demo Polydata</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../_base/vendor/fuentes.css" />
   <link rel="stylesheet" href="../_base/polydata.css" />
   <link rel="stylesheet" href="../_base/pantalla.css" />
-  <script src="https://unpkg.com/lucide@0.513.0/dist/umd/lucide.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+  <script src="../_base/vendor/lucide.min.js"></script>
+  <script src="../_base/vendor/chart.umd.min.js"></script>
   <script src="../_base/polydata.js"></script>
 </head>
 <body>
