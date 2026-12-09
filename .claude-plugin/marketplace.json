@@ -8,7 +8,7 @@
     {
       "name": "polydata-demo-builder",
       "source": "./",
-      "description": "Plugin de Claude Code para armar demos estáticas con la imagen del design system de Polydata y las pantallas del PAIS (Replenisher, Supplier), con datos ficticios por giro."
+      "description": "Plugin de Claude Code para armar demos estáticas con la imagen del design system de Polydata y las pantallas del PAIS (Replenisher, Supplier, Forecaster, Buyer, Producer, Recommender, Discounter, Router, Cowork, Home), con datos ficticios por giro."
     }
   ]
 }

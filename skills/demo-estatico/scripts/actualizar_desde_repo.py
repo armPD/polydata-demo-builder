@@ -60,6 +60,19 @@ def con_giro(nombre, h):
     return h
 
 
+def giro_generico(nombre, h):
+    """Pantallas nuevas: el bloque entre /*GIRO-INICIO*/ y /*GIRO-FIN*/ (const CATEGORIAS, REGIONES, SUCURSALES,
+    CEDIS, NOMBRES con datos de ejemplo) se cambia por window.GIRO, que viene de _base/datos/<giro>.js."""
+    m = re.search(r"[ \t]*/\*GIRO-INICIO\*/.*?/\*GIRO-FIN\*/", h, re.S)
+    if m:
+        usados = re.findall(r"const (CATEGORIAS|REGIONES|SUCURSALES|CEDIS|NOMBRES)", m.group(0))
+        asigna = ", ".join(f"{n} = window.GIRO.{n.lower()}" for n in usados)
+        h = h.replace(m.group(0), "    const " + asigna + "; // de _base/datos/<giro>.js", 1)
+    h = h.replace('<script src="../_base/polydata.js"></script>',
+                  '<script src="../_base/polydata.js"></script>\n<script src="../_base/datos/farmacia.js"></script>', 1)
+    return h
+
+
 def sin_internet(h):
     """Cambia las librerías de CDN por las copias de _base/vendor (la demo se ve sin conexión)."""
     h = re.sub(r'\s*<link rel="preconnect" href="https://fonts.googleapis.com"[^>]*>', "", h)
@@ -74,7 +87,8 @@ def sin_internet(h):
 plantillas = skill / "assets" / "plantillas"
 shutil.rmtree(plantillas, ignore_errors=True)
 plantillas.mkdir(parents=True)
-for nombre in ("replenisher", "supplier"):
+pantallas = sorted(p.name[len("pantalla-"):] for p in comp.glob("pantalla-*") if (p / "demo.html").exists())
+for nombre in pantallas:
     h = (comp / f"pantalla-{nombre}" / "demo.html").read_text(encoding="utf-8")
     h = h.replace("../polydata.css", "../_base/polydata.css")
     h = h.replace("../_pantalla/pantalla.css", "../_base/pantalla.css")
@@ -83,7 +97,7 @@ for nombre in ("replenisher", "supplier"):
     h = re.sub(r'\n\s*volver: "[^"]*",', "", h)
     h = re.sub(r'\n\s*<div class="pp-nota">.*?</div>\n', "\n", h, flags=re.S)
     h = h.replace("<title>Polydata", "<title>Demo Polydata", 1)
-    h = con_giro(nombre, h)
+    h = con_giro(nombre, h) if nombre in ("replenisher", "supplier") else giro_generico(nombre, h)
     h = sin_internet(h)
     (plantillas / f"{nombre}.html").write_text(h, encoding="utf-8")
 

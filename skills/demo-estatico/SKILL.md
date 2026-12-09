@@ -1,6 +1,6 @@
 ---
 name: demo-estatico
-description: Arma y edita demos estáticas (un HTML por demo, con datos ficticios) con la imagen del design system de Polydata y las pantallas del PAIS (Replenisher, Supplier) para mostrar a clientes y prospectos. Úsalo siempre que alguien de la unidad comercial pida una demo, un mockup, una maqueta o "enseñar cómo se vería" el PAIS o un módulo, o quiera cambiar una demo que ya existe (otro cliente, otros datos, otro texto, otra gráfica, otra pestaña), aunque no diga "design system".
+description: Arma y edita demos estáticas (un HTML por demo, con datos ficticios) con la imagen del design system de Polydata y las pantallas del PAIS (Replenisher, Supplier, Forecaster, Buyer, Producer, Recommender, Discounter, Router, Cowork, Home) para mostrar a clientes y prospectos. Úsalo siempre que alguien de la unidad comercial pida una demo, un mockup, una maqueta o "enseñar cómo se vería" el PAIS o un módulo, o quiera cambiar una demo que ya existe (otro cliente, otros datos, otro texto, otra gráfica, otra pestaña), aunque no diga "design system".
 ---
 
 # Demo estática con la imagen de Polydata
@@ -19,7 +19,7 @@ Una demo es **una carpeta** `demos/<nombre>/` con un `index.html` que se abre co
 
 1. **Pregunta lo mínimo**, en una sola ronda, solo lo que la petición no diga:
    - ¿Para qué cliente o prospecto, y cómo se llama? (nombre de la demo y del cliente que se muestra)
-   - ¿Qué pantalla? **Replenisher** (inventario recomendado, predicción corta, impacto) o **Supplier** (aprobaciones de compra), o algo propio (`vacia`).
+   - ¿Qué pantalla? Las plantillas son los módulos del PAIS: **replenisher** (inventario recomendado, predicción corta, impacto), **supplier** (recomendaciones de suministro e impacto), **forecaster** (predicción a 12 meses y precisión), **buyer** (compras y predicción de largo plazo), **producer** (producción), **recommender** (cross-selling y upselling), **discounter** (plan de descuentos), **router** (rutas; el mapa necesita internet), **cowork** (agente: recomienda, revisa, aprueba, plan final) y **home** (portada de módulos), o algo propio (`vacia`). Cada demo se crea con `-Plantilla <nombre>`.
    - **¿De qué giro son los datos?** Ofrece las cinco opciones: **farmacia**, **abarrotes** (consumo masivo), **ferretería**, **autopartes**, **moda** (ropa y calzado), u **otro** (que lo describan). Si el cliente ya dice el giro, no preguntes.
    - ¿Tienen el logo del cliente (PNG)? Si no, se deja el de ejemplo.
 2. **Crea la demo** desde la carpeta de trabajo (donde se abrió Claude), con PowerShell:

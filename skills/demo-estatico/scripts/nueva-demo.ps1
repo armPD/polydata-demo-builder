@@ -1,6 +1,6 @@
 ﻿<#
 Crea una demo nueva en la carpeta de trabajo.
-Uso:  nueva-demo.ps1 -Nombre "farmacia-x-replenisher" [-Plantilla replenisher|supplier|vacia] [-Giro farmacia|abarrotes|ferreteria|autopartes|moda|otro] [-Carpeta .\demos]
+Uso:  nueva-demo.ps1 -Nombre "farmacia-x-replenisher" [-Plantilla replenisher|supplier|forecaster|vacia|…según assetsplantillas] [-Giro farmacia|abarrotes|ferreteria|autopartes|moda|otro] [-Carpeta .\demos]
 - Copia la base compartida (_base) una sola vez a <Carpeta>\_base.
 - Crea <Carpeta>\<Nombre>\index.html desde la plantilla.
 - Giro: datos ficticios (categorías, sucursales, productos). Por omisión: farmacia para replenisher, abarrotes para supplier.
@@ -10,7 +10,7 @@ Imprime la ruta del index.html.
 #>
 param(
   [Parameter(Mandatory = $true)][string]$Nombre,
-  [ValidateSet("replenisher", "supplier", "vacia")][string]$Plantilla = "replenisher",
+  [string]$Plantilla = "replenisher",
   [ValidateSet("", "farmacia", "abarrotes", "ferreteria", "autopartes", "moda", "otro")][string]$Giro = "",
   [string]$Carpeta = ".\demos"
 )

@@ -1,6 +1,6 @@
 # Polydata Demo Builder
 
-Plugin de Claude Code para que la unidad comercial arme **demos estáticas** con la imagen del design system de Polydata y las pantallas del PAIS (Replenisher y Supplier), en su propia computadora.
+Plugin de Claude Code para que la unidad comercial arme **demos estáticas** con la imagen del design system de Polydata y las pantallas del PAIS (Replenisher, Supplier, Forecaster, Buyer, Producer, Recommender, Discounter, Router, Cowork y Home), en su propia computadora.
 
 ## Instalar (una vez)
 
@@ -30,7 +30,7 @@ Después reinicia Claude Code. Tus demos viven en tu carpeta de trabajo, así qu
 ## Usar
 
 1. Abre Claude Code en tu carpeta de trabajo (por ejemplo `Documentos\demos-comercial`).
-2. Pide: "Haz una demo del Replenisher para <cliente>".
+2. Pide: "Haz una demo del Replenisher para <cliente> (o del Buyer, Forecaster, Cowork…)".
 3. Se crea `demos/<cliente>/index.html`; se abre en el navegador.
 4. Sigue pidiendo cambios **en la misma conversación**; recarga la página (F5) para verlos.
 5. Otra demo = otra conversación y otra carpeta dentro de `demos/`.
