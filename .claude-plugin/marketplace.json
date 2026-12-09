@@ -1,0 +1,14 @@
+{
+  "name": "polydata-demo-builder-marketplace",
+  "description": "Plugin de demos estáticas de Polydata para la unidad comercial.",
+  "owner": {
+    "name": "Mayra Teresa Choxóm"
+  },
+  "plugins": [
+    {
+      "name": "polydata-demo-builder",
+      "source": "./",
+      "description": "Plugin de Claude Code para armar demos estáticas con la imagen del design system de Polydata y las pantallas del PAIS (Replenisher, Supplier), con datos ficticios por giro."
+    }
+  ]
+}
