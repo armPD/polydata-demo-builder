@@ -1,5 +1,15 @@
 # Polydata Demo Builder
 
+> **DEPRECADO (diciembre de 2026).** Este repositorio ya no se actualiza. El plugin sigue en el repositorio nuevo, [armPD/polydata-plugins](https://github.com/armPD/polydata-plugins), versión 0.3.1 o posterior.
+>
+> Para cambiarte, quita este y agrega el nuevo:
+>
+> ```
+> /plugin uninstall polydata-demo-builder@polydata-demo-builder-marketplace
+> /plugin marketplace add armPD/polydata-plugins
+> /plugin install polydata-demo-builder@polydata-plugins
+> ```
+
 Plugin de Claude Code para que la unidad comercial arme **demos estáticas** con la imagen del design system de Polydata y las pantallas del PAIS (Replenisher, Supplier, Forecaster, Buyer, Producer, Recommender, Discounter, Router, Cowork y Home), en su propia computadora.
 
 ## Instalar (una vez)

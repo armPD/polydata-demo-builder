@@ -1,6 +1,6 @@
 {
   "name": "polydata-demo-builder-marketplace",
-  "description": "Plugin de demos estáticas de Polydata para la unidad comercial.",
+  "description": "DEPRECADO: usa armPD/polydata-plugins. Plugin de demos estáticas de Polydata para la unidad comercial.",
   "owner": {
     "name": "Mayra Teresa Choxóm"
   },
